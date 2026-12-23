@@ -1,0 +1,155 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidTimestamp(ts) {
+      return ts is timestamp && ts <= request.time;
+    }
+
+    function isValidUserProfile(data, userId) {
+      return data.userId is string && data.userId == userId &&
+        data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 100 &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidSession(data, userId) {
+      return data.userId is string && data.userId == userId &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 120 &&
+        data.mode is string && (data.mode == 'CHAT' || data.mode == 'RESEARCH') &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidMessage(data, userId, sessionId) {
+      return data.userId is string && data.userId == userId &&
+        data.sessionId is string && data.sessionId == sessionId &&
+        data.role is string && (data.role == 'user' || data.role == 'model') &&
+        data.text is string && data.text.size() >= 1 && data.text.size() <= 20000 &&
+        data.mode is string && (data.mode == 'CHAT' || data.mode == 'RESEARCH') &&
+        (!('localImagePath' in data) || (data.localImagePath is string && data.localImagePath.size() <= 500)) &&
+        isValidTimestamp(data.createdAt);
+    }
+
+    function isValidStudyNote(data, userId) {
+      return data.userId is string && data.userId == userId &&
+        data.toolType is string &&
+        (data.toolType == 'TRANSLATE' || data.toolType == 'CODE' || data.toolType == 'SUMMARIZE' || data.toolType == 'EXPLAIN' || data.toolType == 'FLASHCARDS') &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 140 &&
+        data.inputPrompt is string && data.inputPrompt.size() >= 1 && data.inputPrompt.size() <= 4000 &&
+        data.outputText is string && data.outputText.size() >= 1 && data.outputText.size() <= 20000 &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidCreationMeta(data, userId) {
+      return data.userId is string && data.userId == userId &&
+        data.mediaType is string && (data.mediaType == 'IMAGE' || data.mediaType == 'VIDEO') &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 140 &&
+        data.prompt is string && data.prompt.size() >= 1 && data.prompt.size() <= 2000 &&
+        data.style is string && data.style.size() <= 80 &&
+        data.aspectRatio is string &&
+        (data.aspectRatio == '1:1' || data.aspectRatio == '9:16' || data.aspectRatio == '16:9' || data.aspectRatio == '3:4' || data.aspectRatio == '4:3') &&
+        data.localFilePath is string && data.localFilePath.size() <= 500 &&
+        (!('localThumbnailPath' in data) || (data.localThumbnailPath is string && data.localThumbnailPath.size() <= 500)) &&
+        data.durationMs is int && data.durationMs >= 0 && data.durationMs <= 600000 &&
+        data.hasVoiceover is bool &&
+        isValidTimestamp(data.createdAt);
+    }
+
+    match /users/{userId} {
+      allow get: if isOwner(userId) && isValidId(userId);
+      allow list: if false;
+      allow create: if isOwner(userId) && isValidId(userId) &&
+        incoming().keys().hasAll(['userId', 'displayName', 'createdAt', 'updatedAt']) &&
+        incoming().keys().hasOnly(['userId', 'displayName', 'createdAt', 'updatedAt']) &&
+        isValidUserProfile(incoming(), userId);
+      allow update: if isOwner(userId) && isValidId(userId) &&
+        isValidUserProfile(incoming(), userId) &&
+        incoming().userId == existing().userId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'updatedAt']);
+      allow delete: if isOwner(userId) && isValidId(userId);
+
+      match /sessions/{sessionId} {
+        allow get: if isOwner(userId) && isValidId(sessionId);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidId(sessionId) &&
+          incoming().keys().hasAll(['userId', 'title', 'mode', 'createdAt', 'updatedAt']) &&
+          incoming().keys().hasOnly(['userId', 'title', 'mode', 'createdAt', 'updatedAt']) &&
+          isValidSession(incoming(), userId);
+        allow update: if isOwner(userId) && isValidId(sessionId) &&
+          isValidSession(incoming(), userId) &&
+          incoming().userId == existing().userId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['title', 'mode', 'updatedAt']);
+        allow delete: if isOwner(userId) && isValidId(sessionId);
+
+        match /messages/{messageId} {
+          allow get: if isOwner(userId) && isValidId(sessionId) && isValidId(messageId);
+          allow list: if isOwner(userId) && isValidId(sessionId);
+          allow create: if isOwner(userId) && isValidId(sessionId) && isValidId(messageId) &&
+            incoming().keys().hasAll(['userId', 'sessionId', 'role', 'text', 'mode', 'createdAt']) &&
+            incoming().keys().hasOnly(['userId', 'sessionId', 'role', 'text', 'mode', 'localImagePath', 'createdAt']) &&
+            isValidMessage(incoming(), userId, sessionId);
+          allow update: if false;
+          allow delete: if isOwner(userId) && isValidId(sessionId) && isValidId(messageId);
+        }
+      }
+
+      match /study_notes/{noteId} {
+        allow get: if isOwner(userId) && isValidId(noteId);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidId(noteId) &&
+          incoming().keys().hasAll(['userId', 'toolType', 'title', 'inputPrompt', 'outputText', 'createdAt', 'updatedAt']) &&
+          incoming().keys().hasOnly(['userId', 'toolType', 'title', 'inputPrompt', 'outputText', 'createdAt', 'updatedAt']) &&
+          isValidStudyNote(incoming(), userId);
+        allow update: if isOwner(userId) && isValidId(noteId) &&
+          isValidStudyNote(incoming(), userId) &&
+          incoming().userId == existing().userId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['title', 'outputText', 'updatedAt']);
+        allow delete: if isOwner(userId) && isValidId(noteId);
+      }
+
+      match /creations/{creationId} {
+        allow get: if isOwner(userId) && isValidId(creationId);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidId(creationId) &&
+          incoming().keys().hasAll(['userId', 'mediaType', 'title', 'prompt', 'style', 'aspectRatio', 'localFilePath', 'durationMs', 'hasVoiceover', 'createdAt']) &&
+          incoming().keys().hasOnly(['userId', 'mediaType', 'title', 'prompt', 'style', 'aspectRatio', 'localFilePath', 'localThumbnailPath', 'durationMs', 'hasVoiceover', 'createdAt']) &&
+          isValidCreationMeta(incoming(), userId);
+        allow update: if isOwner(userId) && isValidId(creationId) &&
+          isValidCreationMeta(incoming(), userId) &&
+          incoming().userId == existing().userId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['title']);
+        allow delete: if isOwner(userId) && isValidId(creationId);
+      }
+    }
+  }
+}

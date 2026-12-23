@@ -1,0 +1,100 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated Qusai AI user profile metadata",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner" },
+        "displayName": { "type": "string", "description": "Display name from Google Sign-In" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Must be written with FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Must be written with FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "displayName", "createdAt", "updatedAt"]
+    },
+    "ChatSession": {
+      "title": "ChatSession",
+      "description": "A cloud-synced chat or study research conversation session",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner" },
+        "title": { "type": "string", "description": "Conversation title (1-120 chars)" },
+        "mode": { "type": "string", "enum": ["CHAT", "RESEARCH"], "description": "Conversation mode" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Must be written with FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Must be written with FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "title", "mode", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "A message inside a chat or study research session",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner" },
+        "sessionId": { "type": "string", "description": "Parent session document ID" },
+        "role": { "type": "string", "enum": ["user", "model"], "description": "Sender role" },
+        "text": { "type": "string", "description": "Message text content (1-20000 chars)" },
+        "mode": { "type": "string", "enum": ["CHAT", "RESEARCH"], "description": "Mode used to produce this message" },
+        "localImagePath": { "type": "string", "description": "Optional on-device path to attached photo" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Must be written with FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "sessionId", "role", "text", "mode", "createdAt"]
+    },
+    "StudyNote": {
+      "title": "StudyNote",
+      "description": "Saved output from Quick Study Tools (translate, code, summarize, explain, flashcards)",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner" },
+        "toolType": { "type": "string", "enum": ["TRANSLATE", "CODE", "SUMMARIZE", "EXPLAIN", "FLASHCARDS"], "description": "Study tool category" },
+        "title": { "type": "string", "description": "Short note title (1-140 chars)" },
+        "inputPrompt": { "type": "string", "description": "User input text (1-4000 chars)" },
+        "outputText": { "type": "string", "description": "Generated Arabic result (1-20000 chars)" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Must be written with FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Must be written with FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "toolType", "title", "inputPrompt", "outputText", "createdAt", "updatedAt"]
+    },
+    "CreationMeta": {
+      "title": "CreationMeta",
+      "description": "Cloud-synced metadata for locally stored generated images and voiced MP4 videos",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner" },
+        "mediaType": { "type": "string", "enum": ["IMAGE", "VIDEO"], "description": "Media type" },
+        "title": { "type": "string", "description": "Creation title (1-140 chars)" },
+        "prompt": { "type": "string", "description": "Prompt used (1-2000 chars)" },
+        "style": { "type": "string", "description": "Visual style label (0-80 chars)" },
+        "aspectRatio": { "type": "string", "enum": ["1:1", "9:16", "16:9", "3:4", "4:3"], "description": "Aspect ratio" },
+        "localFilePath": { "type": "string", "description": "On-device media file path" },
+        "localThumbnailPath": { "type": "string", "description": "Optional on-device cover image path" },
+        "durationMs": { "type": "integer", "description": "Duration in milliseconds for video items" },
+        "hasVoiceover": { "type": "boolean", "description": "Whether MP4 includes Arabic TTS narration track" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Must be written with FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "mediaType", "title", "prompt", "style", "aspectRatio", "localFilePath", "durationMs", "hasVoiceover", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profile root document isolated per Google Sign-In UID"
+    },
+    "/users/{userId}/sessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/ChatSession" },
+      "description": "Chat and study research sessions belonging to a user"
+    },
+    "/users/{userId}/sessions/{sessionId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Ordered messages inside a user session"
+    },
+    "/users/{userId}/study_notes/{noteId}": {
+      "schema": { "$ref": "#/entities/StudyNote" },
+      "description": "Saved study tool outputs synced across devices"
+    },
+    "/users/{userId}/creations/{creationId}": {
+      "schema": { "$ref": "#/entities/CreationMeta" },
+      "description": "Synced metadata for generated images and MP4 videos"
+    }
+  }
+}

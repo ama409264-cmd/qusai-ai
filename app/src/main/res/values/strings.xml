@@ -1,0 +1,111 @@
+<resources>
+    <string name="app_name">Qusai AI</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">الرئيسية</string>
+    <string name="nav_chat">البحث</string>
+    <string name="nav_tools">الأدوات</string>
+    <string name="nav_images">الصور</string>
+    <string name="nav_video">الفيديو</string>
+    <string name="nav_gallery">المعرض</string>
+
+    <!-- Brand & Home -->
+    <string name="brand_wordmark">Qusai AI</string>
+    <string name="brand_tagline">ذكاء اصطناعي شامل</string>
+    <string name="home_hero_badge">استوديو الإبداع الذكي</string>
+    <string name="home_hero_title">اسأل، صمّم، وأخرج أفكارك في مكان واحد</string>
+    <string name="home_hero_subtitle">دردشة تعرف كل شيء، توليد صور مذهلة، وصناعة فيديوهات كاملة بمساعدة الذكاء الاصطناعي.</string>
+    <string name="home_quick_prompt_hint">اسأل Qusai AI أي شيء أو صف فكرتك…</string>
+    <string name="home_studios_section">الاستوديوهات الذكية</string>
+    <string name="home_inspiration_section">أفكار سريعة للبدء</string>
+    <string name="home_recent_section">أحدث إبداعاتك</string>
+    <string name="home_view_all">عرض الكل</string>
+    <string name="studio_chat_title">المساعد الذكي</string>
+    <string name="studio_chat_desc">إجابات فورية، تحليل صور، برمجة، كتابة وبحث شامل</string>
+    <string name="studio_chat_cta">ابدأ الدردشة</string>
+    <string name="studio_image_title">توليد الصور</string>
+    <string name="studio_image_desc">حوّل خيالك إلى لوحات فنية وصور احترافية بدقة عالية</string>
+    <string name="studio_image_cta">صمّم صورة</string>
+    <string name="studio_video_title">صناعة الفيديو</string>
+    <string name="studio_video_desc">سيناريو ذكي، مشاهد مولّدة، وتصدير فيديو MP4 حقيقي</string>
+    <string name="studio_video_cta">اصنع فيديو</string>
+
+    <!-- Chat -->
+    <string name="chat_title">دردشة Qusai AI</string>
+    <string name="chat_subtitle">متصل • مستعد للإجابة</string>
+    <string name="chat_input_hint">اكتب سؤالك أو أرفق صورة لتحليلها…</string>
+    <string name="chat_new_session">محادثة جديدة</string>
+    <string name="chat_history">المحادثات</string>
+    <string name="chat_empty_title">مرحباً بك في Qusai AI</string>
+    <string name="chat_empty_subtitle">اسألني في أي مجال: علوم، برمجة، تصميم، كتابة، ترجمة، أو أرفق صورة لتحليلها فوراً.</string>
+    <string name="chat_thinking">جاري التفكير…</string>
+    <string name="chat_attach_image">إرفاق صورة</string>
+    <string name="chat_send">إرسال</string>
+    <string name="chat_copy">نسخ</string>
+    <string name="chat_copied">تم النسخ إلى الحافظة</string>
+    <string name="chat_share">مشاركة</string>
+    <string name="chat_retry">إعادة المحاولة</string>
+    <string name="chat_remove_attachment">إزالة المرفق</string>
+    <string name="chat_no_sessions">لا توجد محادثات محفوظة بعد</string>
+
+    <!-- Image Studio -->
+    <string name="image_title">استوديو الصور</string>
+    <string name="image_subtitle">توليد وتعديل الصور بالذكاء الاصطناعي</string>
+    <string name="image_prompt_hint">صف الصورة التي تريد إنشاءها بالتفصيل…</string>
+    <string name="image_edit_hint">صف التعديل المطلوب على الصورة المرفقة…</string>
+    <string name="image_style_label">الأسلوب الفني</string>
+    <string name="image_ratio_label">الأبعاد</string>
+    <string name="image_model_label">الجودة</string>
+    <string name="image_model_fast">سريع</string>
+    <string name="image_model_pro">احترافي</string>
+    <string name="image_ref_attach">صورة مرجعية للتعديل</string>
+    <string name="image_generate_btn">توليد الصورة</string>
+    <string name="image_generating">جاري رسم الصورة… (قد يستغرق ٣٠-٦٠ ثانية)</string>
+    <string name="image_empty_title">خيالك هو الحد الوحيد</string>
+    <string name="image_empty_subtitle">اكتب وصفاً أو اختر أسلوباً فنياً لتوليد صورتك الأولى، أو أرفق صورة لتعديلها بذكاء.</string>
+    <string name="image_saved">تم حفظ الصورة في المعرض</string>
+    <string name="image_save">حفظ</string>
+
+    <!-- Video Studio -->
+    <string name="video_title">استوديو الفيديو</string>
+    <string name="video_subtitle">إخراج سيناريو ذكي وتصدير MP4 حقيقي</string>
+    <string name="video_prompt_hint">اكتب فكرة الفيديو… مثال: رحلة قصيرة في الفضاء السحيق</string>
+    <string name="video_scenes_label">عدد المشاهد</string>
+    <string name="video_style_label">الطابع البصري</string>
+    <string name="video_ratio_label">المقاس</string>
+    <string name="video_create_script_btn">إعداد السيناريو والمشاهد</string>
+    <string name="video_generating_script">جاري كتابة السيناريو وتوزيع المشاهد…</string>
+    <string name="video_generate_all_frames">توليد صور المشاهد</string>
+    <string name="video_render_mp4_btn">إنتاج وتصدير الفيديو (MP4)</string>
+    <string name="video_rendering">جاري إنتاج الفيديو… %1$d%%</string>
+    <string name="video_generating_frame">جاري توليد مشهد %1$d من %2$d…</string>
+    <string name="video_pick_photo">استبدال بصورة</string>
+    <string name="video_ready_title">الفيديو جاهز للمشاهدة!</string>
+    <string name="video_saved">تم حفظ الفيديو في مجلد Movies/QusaiAI</string>
+    <string name="video_empty_title">اصنع فيديوهاتك بسهولة</string>
+    <string name="video_empty_subtitle">أدخل فكرة الفيديو وسيقوم Qusai AI بكتابة السيناريو وتوليد المشاهد ثم تصدير ملف MP4 جاهز للمشاركة.</string>
+    <string name="video_new_project">مشروع جديد</string>
+
+    <!-- Gallery -->
+    <string name="gallery_title">معرض الإبداعات</string>
+    <string name="gallery_filter_all">الكل</string>
+    <string name="gallery_filter_images">الصور</string>
+    <string name="gallery_filter_videos">الفيديوهات</string>
+    <string name="gallery_empty_title">معرضك لا يزال فارغاً</string>
+    <string name="gallery_empty_subtitle">ستظهر هنا كل الصور والفيديوهات التي تنشئها داخل التطبيق.</string>
+    <string name="gallery_delete">حذف</string>
+    <string name="gallery_deleted">تم الحذف من المعرض</string>
+
+    <!-- Common -->
+    <string name="cd_back">رجوع</string>
+    <string name="cd_theme_toggle">تبديل المظهر</string>
+    <string name="cd_close">إغلاق</string>
+    <string name="cd_play_pause">تشغيل أو إيقاف</string>
+    <string name="cd_brand_logo">شعار Qusai AI</string>
+    <string name="error_generic">حدث خطأ غير متوقع، يرجى المحاولة مرة أخرى.</string>
+    <string name="error_save_failed">تعذّر حفظ الملف على الجهاز.</string>
+    <string name="error_empty_prompt">يرجى كتابة وصف أولاً.</string>
+    <string name="error_missing_frames">أضف صورة لكل مشهد (بالتوليد الذكي أو من معرض جهازك) قبل تصدير الفيديو.</string>
+    <string name="settings_theme_dark">داكن</string>
+    <string name="settings_theme_light">فاتح</string>
+</resources>

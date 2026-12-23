@@ -1,0 +1,6 @@
+{
+  "name": "Qusai AI",
+  "description": "مساعد ذكاء اصطناعي شامل للدردشة وتوليد الصور وصناعة الفيديوهات - Qusai AI",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
